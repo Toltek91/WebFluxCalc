@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator SSE Client</title>
+</head>
+<body>
+<h2>Streaming results</h2>
+<pre id="output" style="border:1px solid #ccc; padding:10px; height:400px; overflow:auto;"></pre>
+<script>
+    const output = document.getElementById('output');
+    const count = 1000;
+    const ordered = true; // или false
+
+    const source = new EventSource(`/api/calculate?count=${count}&ordered=${ordered}`);
+    source.onmessage = e => {
+        output.textContent += e.data + '\n';
+        output.scrollTop = output.scrollHeight;
+    };
+    source.onerror = err => {
+        console.error('EventSource failed:', err);
+        source.close();
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: WebFluxCalc
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.example.calculator: DEBUG
+    org.springframework.web.reactive: INFO
+
+app:
+  config:
+    file-path: classpath:config.json
+  javascript:
+    timeout: 5000
+  scheduler:
+    thread-pool-size: 20
